@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Neelu Ji 💙</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+overflow-y:auto;
+font-family:Segoe UI,sans-serif;
+background:linear-gradient(#07103d,#40105d,#8a3d7d);
+color:white;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:25px;
+}
+
+.box{
+max-width:600px;
+width:95%;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 0 40px #d39cff;
+}
+
+h1{
+font-size:38px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+}
+
+button{
+border:0;
+padding:15px 30px;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#ffd8f4;
+color:#42105d;
+margin-top:20px;
+}
+
+.hidden{
+display:none;
+}
+
+.letter{
+background:#fff7fc;
+color:#51265e;
+padding:25px;
+border-radius:20px;
+text-align:left;
+line-height:1.8;
+}
+
+.card{
+background:rgba(255,255,255,.2);
+padding:18px;
+border-radius:20px;
+margin:15px 0;
+cursor:pointer;
+}
+
+.msg{
+display:none;
+margin-top:10px;
+}
+
+.gift{
+font-size:90px;
+cursor:pointer;
+}
+
+.heart{
+position:fixed;
+font-size:30px;
+animation:up 4s linear;
+}
+
+@keyframes up{
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+
+<section class="page" id="one">
+<div class="box">
+
+<h1>🌙 Hey Neelu Ji 💙</h1>
+
+<p>
+I made a little surprise for you ✨
+<br><br>
+From India 🇮🇳
+<br>
+to my special friend in America 🇺🇸
+</p>
+
+<button onclick="next('one','two')">
+Open Gift 🎁
+</button>
+
+</div>
+</section>
+
+
+
+<section class="page hidden" id="two">
+<div class="box">
+
+<h1>💌 A Letter For You</h1>
+
+<div class="letter">
+
+Dear Neelu Ji 💙
+
+<br><br>
+
+Happy Friendship Day! ✨
+
+<br><br>
+
+It is amazing how someone far away can become so close.
+
+<br><br>
+
+In these 1.5 years, you became someone who understands me, keeps my secrets and lets me be myself.
+
+<br><br>
+
+With you there is no pretending — only fun, laughter and memories.
+
+<br><br>
+
+Even though India and America are far apart, our friendship never feels far.
+
+<br><br>
+
+Thank you for being such a special friend.
+
+<br><br>
+
+Love,
+<br>
+<strong>Anshika 💙</strong>
+
+</div>
+
+<button onclick="next('two','three')">
+Continue 🌸
+</button>
+
+</div>
+</section>
+
+
+
+
+<section class="page hidden" id="three">
+<div class="box">
+
+<h1>🌸 Our Friendship</h1>
+
+<div class="card" onclick="show(1)">
+💙 You understand me
+<div class="msg" id="m1">
+You always know me without explanations ✨
+</div>
+</div>
+
+
+<div class="card" onclick="show(2)">
+🤫 Secret Keeper
+<div class="msg" id="m2">
+My secrets are safe with you 💙
+</div>
+</div>
+
+
+<div class="card" onclick="show(3)">
+😂 No pretending
+<div class="msg" id="m3">
+I can always be the real me with you.
+</div>
+</div>
+
+
+<div class="card" onclick="show(4)">
+🌍 Distance
+<div class="msg" id="m4">
+Different countries, same friendship ❤️
+</div>
+</div>
+
+
+<button onclick="next('three','four')">
+Final Surprise 🎁
+</button>
+
+</div>
+</section>
+
+
+
+
+<section class="page hidden" id="four">
+<div class="box">
+
+<h1>🎁 Open This</h1>
+
+<div class="gift" onclick="gift()">
+🎁
+</div>
+
+
+<div id="final" class="hidden">
+
+<h1>✨ Surprise ✨</h1>
+
+<div style="font-size:55px">
+🌙
+<br>
+👧🏻 💙 👦🏻
+<br>
+🇮🇳 ───── 🇺🇸
+</div>
+
+
+<div class="letter">
+
+Dear Neelu Ji 💙
+
+<br><br>
+
+Some friendships are special because they are built on trust, understanding and laughter.
+
+<br><br>
+
+No matter how many miles are between us, you will always be an important part of my life.
+
+<br><br>
+
+Happy Friendship Day! 💙
+
+<br><br>
+
+Forever your friend,
+<br>
+<strong>Anshika 🌸</strong>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+
+<script>
+
+function next(a,b){
+document.getElementById(a).classList.add("hidden");
+document.getElementById(b).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+
+function show(n){
+let x=document.getElementById("m"+n);
+x.style.display=x.style.display=="block"?"none":"block";
+}
+
+
+function gift(){
+
+document.getElementById("final").classList.remove("hidden");
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💙";
+h.style.left=Math.random()*100+"%";
+h.style.bottom="0";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),4000);
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
